@@ -1,0 +1,8 @@
+{
+  "name": "mmm-babymirror",
+  "version": "0.1.0",
+  "description": "The baby's name, age (counting up), length, weight and a photo on your MagicMirror, entered from a phone page. Works with MMM-Studio.",
+  "main": "MMM-BabyMirror.js",
+  "license": "MIT",
+  "private": true
+}

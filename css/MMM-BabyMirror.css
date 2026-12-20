@@ -1,0 +1,43 @@
+/*
+ * The module by itself: the e-ink display's info view. Follows MMM-Studio's
+ * theme when it is there (--mm-*), else MagicMirror's own colours and fonts.
+ *
+ * Everything is sized in em of MagicMirror's --font-size (20px by default), so
+ * the view grows and shrinks with it: MMM-Studio sets it from the tile's size
+ * when the module is shown "In theme". Dashes, dividers and the decimal dot are
+ * borders, not backgrounds: a theme layer may clear backgrounds, borders stay.
+ */
+.mbm {
+	--mbm-ink: var(--mm-ink, var(--color-text-bright, #fff));
+	--mbm-muted: var(--mm-muted, var(--color-text-dimmed, #999));
+	--mbm-accent: var(--mm-accent, #cb9aa1);
+	--mbm-line: var(--mm-line, #cb9aa1); /* the ornament colour: dashes and dividers */
+	--mbm-display: var(--mm-font-display, var(--font-primary, serif));
+	--mbm-label: var(--mm-font-label, var(--font-secondary, sans-serif));
+	display: flex;
+	flex-direction: column;
+	gap: 1.2em;
+	width: max-content;
+	max-width: 100%;
+	margin: 0 auto;
+	text-align: center;
+	color: var(--mbm-ink);
+	font-family: var(--mbm-display);
+	font-size: var(--font-size, 20px);
+	line-height: normal;
+	font-variant-numeric: lining-nums; /* level numbers, also in serif fonts with old-style figures */
+}
+.mbm-head { display: flex; flex-direction: column; align-items: center; gap: .5em; }
+.mbm-kicker { font-family: var(--mbm-label); font-size: max(11px, .6em); font-weight: 800; letter-spacing: .36em; padding-left: .36em; text-transform: uppercase; color: var(--mbm-muted); }
+.mbm-name { font-size: 3.2em; line-height: 1.15; letter-spacing: .04em; color: var(--mbm-accent); white-space: nowrap; }
+.mbm-born { display: flex; align-items: center; gap: .7em; font-size: .9em; letter-spacing: .08em; white-space: nowrap; }
+.mbm-born i { display: block; width: 1.5em; height: 0; border-top: 2px solid var(--mbm-line); }
+.mbm-stats { display: grid; grid-template-columns: auto auto auto auto auto; align-items: center; justify-content: center; gap: 0 1.2em; }
+.mbm-stat { display: flex; flex-direction: column; align-items: center; gap: .5em; }
+.mbm-num { display: flex; align-items: baseline; gap: .4em; white-space: nowrap; }
+.mbm-num b { font-size: 3.2em; font-weight: 400; line-height: 1; }
+/* units in the label face: a display face's lowercase k can read as an R ("Rg") */
+.mbm-num em { font-family: var(--mbm-label); font-style: normal; font-weight: 700; font-size: .8em; color: var(--mbm-accent); }
+.mbm-dec { display: inline-block; width: 0; height: 0; margin: 0 .07em 0 .08em; border: .055em solid currentColor; border-radius: 50%; vertical-align: baseline; }
+.mbm-detail { font-family: var(--mbm-label); font-size: max(11px, .65em); font-weight: 700; letter-spacing: .06em; color: var(--mbm-muted); white-space: nowrap; }
+.mbm-div { display: block; width: 0; height: 4em; border-left: 2px solid var(--mbm-line); }
